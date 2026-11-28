@@ -497,6 +497,9 @@ rules:
 - RULE-SET,ini_07,🚀 节点选择
 - RULE-SET,ini_08,REJECT
 - RULE-SET,ini_09,🗺 91卫图
+- RULE-SET,ini_19,🎬 EMBY
+- RULE-SET,ini_20,🎬 EMBY
+- RULE-SET,ini_21,🎬 EMBY
 - RULE-SET,ini_10,🎯 全球直连
 - RULE-SET,ini_11,🎯 全球直连
 - RULE-SET,ini_12,🎯 全球直连
@@ -506,9 +509,6 @@ rules:
 - RULE-SET,ini_16,DIRECT
 - RULE-SET,ini_17,DIRECT
 - RULE-SET,ini_18,DIRECT
-- RULE-SET,ini_19,🎬 EMBY
-- RULE-SET,ini_20,🎬 EMBY
-- RULE-SET,ini_21,🎬 EMBY
 - RULE-SET,ini_22,📲 电报消息
 - RULE-SET,ini_23,📹 油管视频
 - RULE-SET,ini_24,🚀 节点选择
