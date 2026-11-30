@@ -1,3 +1,5 @@
+  tracing: true
+  store-selected: true
 
 experimental:
   sniff-tls-sni: true
