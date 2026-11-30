@@ -1,6 +1,3 @@
-port: 7890
-socks-port: 7891
-redir-port: 7892
 mixed-port: 7893
 allow-lan: false
 mode: rule
@@ -9,28 +6,23 @@ ipv6: false
 unified-delay: true
 tcp-concurrent: true
 external-controller: 127.0.0.1:9090
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
 sniffer:
-  sniff:
-    TLS:
-      ports:
-        - 443
-      override-destination: true
-    HTTP:
-      ports:
-        - 80
-        - 8080-8880
-      override-destination: true
   enable: true
   parse-pure-ip: false
   force-dns-mapping: true
   override-destination: true
-clash-for-android:
-  append-system-dns: false
-profile:
-  tracing: true
-  store-selected: true
-experimental:
-  sniff-tls-sni: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+
 dns:
   enable: true
   ipv6: false
@@ -39,6 +31,9 @@ dns:
   use-system-hosts: false
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/15
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - tls://119.29.29.29
     - tls://223.5.5.5
@@ -77,7 +72,7 @@ dns:
     - ntp7.*.com
     - "*.time.edu.cn"
     - "*.ntp.org.cn"
-    - +.pool.ntp.org
+    - "+.pool.ntp.org"
     - time1.cloud.tencent.com
     - stun.*.*
     - stun.*.*.*
@@ -88,268 +83,307 @@ dns:
     - "*.126.net"
     - musicapi.taihe.com
     - "+.linkcube-cloud.org"
+
 proxies: []
+
 proxy-groups:
-- name: 🚀 节点选择
-  type: select
-  proxies:
-  - 香港
-  - 🚀 手动切换1
-  - ♻️ 自动选择
-  - 机场
-  - 🚀 手动切换2
-  - 🚀 手动切换3
-  - HY
-  - GW
-  - AZ
-  - 日本
-  - 新加坡
-  - 美国
-  - 台湾
-  - DIRECT
-- name: 🚀 手动切换1
-  type: select
-  proxies:
-  - DIRECT
-- name: 🚀 手动切换2
-  type: select
-  proxies:
-  - DIRECT
-- name: 🚀 手动切换3
-  type: select
-  proxies:
-  - DIRECT
-- name: 📲 电报消息
-  type: select
-  proxies:
-  - 香港
-  - 🚀 手动切换1
-  - 新加坡
-  - 🚀 手动切换2
-  - HY
-  - GW
-  - 🚀 节点选择
-  - AZ
-  - ♻️ 自动选择
-  - 日本
-  - 机场
-  - 🚀 手动切换3
-  - 美国
-  - 台湾
-  - DIRECT
-- name: 🗺 91卫图
-  type: select
-  proxies:
-  - 香港
-  - ♻️ 自动选择
-  - 🚀 手动切换2
-  - 机场
-  - AZ
-  - 🚀 手动切换1
-  - 🚀 手动切换3
-  - HY
-  - 🚀 节点选择
-  - GW
-  - 日本
-  - 新加坡
-  - 美国
-  - 台湾
-  - DIRECT
-- name: 📹 油管视频
-  type: select
-  proxies:
-  - 🚀 手动切换3
-  - 🚀 节点选择
-  - ♻️ 自动选择
-  - GW
-  - 香港
-  - AZ
-  - HY
-  - 日本
-  - 机场
-  - 🚀 手动切换1
-  - 🚀 手动切换2
-  - 新加坡
-  - 美国
-  - 台湾
-  - DIRECT
-- name: ⚡ Speedtest
-  type: select
-  proxies:
-  - DIRECT
-  - 🚀 节点选择
-  - ♻️ 自动选择
-  - GW
-  - 香港
-  - AZ
-  - HY
-  - 日本
-  - 🚀 手动切换1
-  - 🚀 手动切换2
-  - 🚀 手动切换3
-  - 新加坡
-  - 美国
-  - 台湾
-  - 机场
-- name: 📡 ChatGPT
-  type: select
-  proxies:
-  - 🚀 手动切换3
-  - 美国
-  - WB
-  - AZ
-  - 🚀 手动切换1
-  - 🚀 手动切换2
-  - 🚀 节点选择
-  - ♻️ 自动选择
-  - GW
-  - HY
-  - 香港
-  - 日本
-  - 新加坡
-  - 台湾
-  - 机场
-  - DIRECT
-- name: 🎬 EMBY
-  type: select
-  proxies:
-  - 🚀 手动切换3
-  - 美国
-  - WB
-  - 机场
-  - 香港
-  - HY
-  - GW
-  - 🚀 手动切换1
-  - AZ
-  - 🚀 节点选择
-  - DIRECT
-  - ♻️ 自动选择
-  - 新加坡
-  - 台湾
-  - 日本
-  - 🚀 手动切换2
-- name: Ⓜ️ 必应
-  type: select
-  proxies:
-  - 🚀 手动切换3
-  - 美国
-  - WB
-  - AZ
-  - HY
-  - 🚀 节点选择
-  - 香港
-  - GW
-  - 日本
-  - DIRECT
-  - 🚀 手动切换1
-  - 🚀 手动切换2
-  - 新加坡
-  - 台湾
-  - 机场
-- name: 🎯 全球直连
-  type: select
-  proxies:
-  - DIRECT
-  - 🚀 节点选择
-  - ♻️ 自动选择
-- name: 🐟 漏网之鱼
-  type: select
-  proxies:
-  - 🚀 节点选择
-  - DIRECT
-  - ♻️ 自动选择
-  - GW
-  - 香港
-  - AZ
-  - HY
-  - 日本
-  - 🚀 手动切换1
-  - 🚀 手动切换2
-  - 🚀 手动切换3
-  - 新加坡
-  - 美国
-  - 台湾
-  - 机场
-- name: 香港
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(港|HK|Hong)
-  _substore-order-exclude-filter: 游戏流媒体|送中
-- name: 美国
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)
-  _substore-order-exclude-filter: 游戏
-- name: ♻️ 自动选择
-  type: url-test
-  url: https://cp.cloudflare.com/generate_204
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: .*
-  _substore-order-exclude-filter: 游戏流媒体
-- name: 机场
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(港|HK|Hong|日本|JP|Japan|新加坡|SG|Singapore|台|TW|Taiwan|Tai wan)
-  _substore-order-exclude-filter: (?i)(游戏流媒体|cz|bz|ch|cc|cr|ws|ts|hy|ms|gcp|aws|ka|kb|kc|by|cw|bw|wb)
-- name: 日本
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan)
-  _substore-order-exclude-filter: 游戏流媒体
-- name: 新加坡
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(新加坡|狮|獅|SG|Singapore)
-  _substore-order-exclude-filter: 游戏流媒体
-- name: 台湾
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(台|新北|彰化|TW|Taiwan|Tai wan)
-- name: GW
-  type: url-test
-  url: https://www.gstatic.com/generate_204 
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(bw|1663|wb|bz|cz|nr|bread)
-  _substore-order-exclude-filter: 游戏流媒体
-- name: HY
-  type: url-test
-  url: https://cp.cloudflare.com/generate_204
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(wb|1663|nr|bread)
-- name: AZ
-  type: url-test
-  url: https://cp.cloudflare.com/generate_204
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)(cz|bz)
-- name: BZ
-  type: url-test
-  url: https://cp.cloudflare.com/generate_204
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)bz
-- name: WB
-  type: url-test
-  url: https://cp.cloudflare.com/generate_204
-  interval: 300
-  tolerance: 50
-  _substore-order-filter: (?i)wb
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - 香港
+      - 🚀 手动切换1
+      - ♻️ 自动选择
+      - 机场
+      - 🚀 手动切换2
+      - 🚀 手动切换3
+      - HY
+      - GW
+      - AZ
+      - 日本
+      - 新加坡
+      - 美国
+      - 台湾
+      - DIRECT
+
+  - name: 🚀 手动切换1
+    type: select
+    proxies:
+      - DIRECT
+
+  - name: 🚀 手动切换2
+    type: select
+    proxies:
+      - DIRECT
+
+  - name: 🚀 手动切换3
+    type: select
+    proxies:
+      - DIRECT
+
+  - name: 📲 电报消息
+    type: select
+    proxies:
+      - 香港
+      - 🚀 手动切换1
+      - 新加坡
+      - 🚀 手动切换2
+      - HY
+      - GW
+      - 🚀 节点选择
+      - AZ
+      - ♻️ 自动选择
+      - 日本
+      - 机场
+      - 🚀 手动切换3
+      - 美国
+      - 台湾
+      - DIRECT
+
+  - name: 🗺 91卫图
+    type: select
+    proxies:
+      - 香港
+      - ♻️ 自动选择
+      - 🚀 手动切换2
+      - 机场
+      - AZ
+      - 🚀 手动切换1
+      - 🚀 手动切换3
+      - HY
+      - 🚀 节点选择
+      - GW
+      - 日本
+      - 新加坡
+      - 美国
+      - 台湾
+      - DIRECT
+
+  - name: 📹 油管视频
+    type: select
+    proxies:
+      - 🚀 手动切换3
+      - 🚀 节点选择
+      - ♻️ 自动选择
+      - GW
+      - 香港
+      - AZ
+      - HY
+      - 日本
+      - 机场
+      - 🚀 手动切换1
+      - 🚀 手动切换2
+      - 新加坡
+      - 美国
+      - 台湾
+      - DIRECT
+
+  - name: ⚡ Speedtest
+    type: select
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
+      - ♻️ 自动选择
+      - GW
+      - 香港
+      - AZ
+      - HY
+      - 日本
+      - 🚀 手动切换1
+      - 🚀 手动切换2
+      - 🚀 手动切换3
+      - 新加坡
+      - 美国
+      - 台湾
+      - 机场
+
+  - name: 📡 ChatGPT
+    type: select
+    proxies:
+      - 🚀 手动切换3
+      - 美国
+      - WB
+      - AZ
+      - 🚀 手动切换1
+      - 🚀 手动切换2
+      - 🚀 节点选择
+      - ♻️ 自动选择
+      - GW
+      - HY
+      - 香港
+      - 日本
+      - 新加坡
+      - 台湾
+      - 机场
+      - DIRECT
+
+  - name: 🎬 EMBY
+    type: select
+    proxies:
+      - 🚀 手动切换3
+      - 美国
+      - WB
+      - 机场
+      - 香港
+      - HY
+      - GW
+      - 🚀 手动切换1
+      - AZ
+      - 🚀 节点选择
+      - DIRECT
+      - ♻️ 自动选择
+      - 新加坡
+      - 台湾
+      - 日本
+      - 🚀 手动切换2
+
+  - name: Ⓜ️ 必应
+    type: select
+    proxies:
+      - 🚀 手动切换3
+      - 美国
+      - WB
+      - AZ
+      - HY
+      - 🚀 节点选择
+      - 香港
+      - GW
+      - 日本
+      - DIRECT
+      - 🚀 手动切换1
+      - 🚀 手动切换2
+      - 新加坡
+      - 台湾
+      - 机场
+
+  - name: 🎯 全球直连
+    type: select
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
+      - ♻️ 自动选择
+
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - DIRECT
+      - ♻️ 自动选择
+      - GW
+      - 香港
+      - AZ
+      - HY
+      - 日本
+      - 🚀 手动切换1
+      - 🚀 手动切换2
+      - 🚀 手动切换3
+      - 新加坡
+      - 美国
+      - 台湾
+      - 机场
+
+  - name: 香港
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(港|HK|Hong)
+    _substore-order-exclude-filter: 游戏流媒体|送中
+
+  - name: 美国
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)
+    _substore-order-exclude-filter: 游戏
+
+  - name: ♻️ 自动选择
+    type: url-test
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: .*
+    _substore-order-exclude-filter: 游戏流媒体
+
+  - name: 机场
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(港|HK|Hong|日本|JP|Japan|新加坡|SG|Singapore|台|TW|Taiwan|Tai wan)
+    _substore-order-exclude-filter: (?i)(游戏流媒体|cz|bz|ch|cc|cr|ws|ts|hy|ms|gcp|aws|ka|kb|kc|by|cw|bw|wb)
+
+  - name: 日本
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan)
+    _substore-order-exclude-filter: 游戏流媒体
+
+  - name: 新加坡
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(新加坡|狮|獅|SG|Singapore)
+    _substore-order-exclude-filter: 游戏流媒体
+
+  - name: 台湾
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(台|新北|彰化|TW|Taiwan|Tai wan)
+
+  - name: GW
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(bw|1663|wb|bz|cz|nr|bread)
+    _substore-order-exclude-filter: 游戏流媒体
+
+  - name: HY
+    type: url-test
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(wb|1663|nr|bread)
+
+  - name: AZ
+    type: url-test
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)(cz|bz)
+
+  - name: BZ
+    type: url-test
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)bz
+
+  - name: WB
+    type: url-test
+    url: https://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    _substore-order-filter: (?i)wb
+
 rule-providers:
   ini_01:
     type: http
@@ -561,36 +595,37 @@ rule-providers:
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
     path: ./ruleset/ini_30.list
     interval: 86400
+
 rules:
-- RULE-SET,ini_01,📡 ChatGPT
-- RULE-SET,ini_02,📡 ChatGPT
-- RULE-SET,ini_03,📡 ChatGPT
-- RULE-SET,ini_04,Ⓜ️ 必应
-- RULE-SET,ini_05,🚀 节点选择
-- RULE-SET,ini_06,⚡ Speedtest
-- RULE-SET,ini_07,🚀 节点选择
-- RULE-SET,ini_08,REJECT
-- RULE-SET,ini_09,🗺 91卫图
-- RULE-SET,ini_19,🎬 EMBY
-- RULE-SET,ini_20,🎬 EMBY
-- RULE-SET,ini_21,🎬 EMBY
-- RULE-SET,ini_10,🎯 全球直连
-- RULE-SET,ini_11,🎯 全球直连
-- RULE-SET,ini_12,🎯 全球直连
-- RULE-SET,ini_13,DIRECT
-- RULE-SET,ini_14,🎯 全球直连
-- RULE-SET,ini_15,🎯 全球直连
-- RULE-SET,ini_16,DIRECT
-- RULE-SET,ini_17,DIRECT
-- RULE-SET,ini_18,DIRECT
-- RULE-SET,ini_22,📲 电报消息
-- RULE-SET,ini_23,📹 油管视频
-- RULE-SET,ini_24,🚀 节点选择
-- RULE-SET,ini_25,🚀 节点选择
-- RULE-SET,ini_26,🚀 节点选择
-- RULE-SET,ini_27,🎯 全球直连
-- RULE-SET,ini_28,🎯 全球直连
-- RULE-SET,ini_29,🎯 全球直连
-- RULE-SET,ini_30,🎯 全球直连
-- GEOIP,CN,🎯 全球直连
-- MATCH,🐟 漏网之鱼
+  - RULE-SET,ini_01,📡 ChatGPT
+  - RULE-SET,ini_02,📡 ChatGPT
+  - RULE-SET,ini_03,📡 ChatGPT
+  - RULE-SET,ini_04,Ⓜ️ 必应
+  - RULE-SET,ini_05,🚀 节点选择
+  - RULE-SET,ini_06,⚡ Speedtest
+  - RULE-SET,ini_07,🚀 节点选择
+  - RULE-SET,ini_08,REJECT
+  - RULE-SET,ini_09,🗺 91卫图
+  - RULE-SET,ini_19,🎬 EMBY
+  - RULE-SET,ini_20,🎬 EMBY
+  - RULE-SET,ini_21,🎬 EMBY
+  - RULE-SET,ini_10,🎯 全球直连
+  - RULE-SET,ini_11,🎯 全球直连
+  - RULE-SET,ini_12,🎯 全球直连
+  - RULE-SET,ini_13,DIRECT
+  - RULE-SET,ini_14,🎯 全球直连
+  - RULE-SET,ini_15,🎯 全球直连
+  - RULE-SET,ini_16,DIRECT
+  - RULE-SET,ini_17,DIRECT
+  - RULE-SET,ini_18,DIRECT
+  - RULE-SET,ini_22,📲 电报消息
+  - RULE-SET,ini_23,📹 油管视频
+  - RULE-SET,ini_24,🚀 节点选择
+  - RULE-SET,ini_25,🚀 节点选择
+  - RULE-SET,ini_26,🚀 节点选择
+  - RULE-SET,ini_27,🎯 全球直连
+  - RULE-SET,ini_28,🎯 全球直连
+  - RULE-SET,ini_29,🎯 全球直连
+  - RULE-SET,ini_30,🎯 全球直连
+  - GEOIP,CN,🎯 全球直连
+  - MATCH,🐟 漏网之鱼
