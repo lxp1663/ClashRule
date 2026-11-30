@@ -88,10 +88,6 @@ dns:
     - "*.126.net"
     - musicapi.taihe.com
     - "+.linkcube-cloud.org"
-hosts:
-  oracle-bj.linkcubecloud.org: oracle-bj.linkcube-cloud.org
-  oracle-gz.linkcubecloud.org: oracle-gz.linkcube-cloud.org
-  oracle-sh.linkcubecloud.org: oracle-sh.linkcube-cloud.org
 proxies: []
 proxy-groups:
 - name: 🚀 节点选择
