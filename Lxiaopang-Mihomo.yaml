@@ -1,5 +1,3 @@
-# 合并配置：绿叶版 DNS / Sniffer + 自用版 TCP 并发 / 策略记忆
-# 同时启用 HTTP、SOCKS、Redir 和 Mixed 代理端口
 port: 7890
 socks-port: 7891
 redir-port: 7892
@@ -10,32 +8,29 @@ log-level: info
 ipv6: false
 unified-delay: true
 tcp-concurrent: true
-
 external-controller: 127.0.0.1:9090
-
 sniffer:
   sniff:
     TLS:
-      ports: [443]
+      ports:
+        - 443
       override-destination: true
     HTTP:
-      ports: [80, 8080-8880]
+      ports:
+        - 80
+        - 8080-8880
       override-destination: true
   enable: true
   parse-pure-ip: false
   force-dns-mapping: true
   override-destination: true
-
 clash-for-android:
   append-system-dns: false
-
 profile:
   tracing: true
   store-selected: true
-
 experimental:
   sniff-tls-sni: true
-
 dns:
   enable: true
   ipv6: false
@@ -49,8 +44,6 @@ dns:
     - tls://223.5.5.5
     - https://dns.pub/dns-query
     - https://dns.alidns.com/dns-query
-    - https://1.1.1.1/dns-query
-  # 代理节点域名使用独立上游 DNS 解析，避免指向本机 DNS 监听端口形成循环
   proxy-server-nameserver:
     - tls://223.5.5.5
     - tls://119.29.29.29
@@ -94,6 +87,11 @@ dns:
     - "*.music.163.com"
     - "*.126.net"
     - musicapi.taihe.com
+    - "+.linkcube-cloud.org"
+hosts:
+  oracle-bj.linkcubecloud.org: oracle-bj.linkcube-cloud.org
+  oracle-gz.linkcubecloud.org: oracle-gz.linkcube-cloud.org
+  oracle-sh.linkcubecloud.org: oracle-sh.linkcube-cloud.org
 proxies: []
 proxy-groups:
 - name: 🚀 节点选择
