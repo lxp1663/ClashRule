@@ -273,14 +273,14 @@ proxy-groups:
   - 机场
 - name: 香港
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(港|HK|Hong)
   _substore-order-exclude-filter: 游戏流媒体|送中
 - name: 美国
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)
@@ -294,34 +294,34 @@ proxy-groups:
   _substore-order-exclude-filter: 游戏流媒体
 - name: 机场
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(港|HK|Hong|日本|JP|Japan|新加坡|SG|Singapore|台|TW|Taiwan|Tai wan)
   _substore-order-exclude-filter: (?i)(游戏流媒体|cz|bz|ch|cc|cr|ws|ts|hy|ms|gcp|aws|ka|kb|kc|by|cw|bw|wb)
 - name: 日本
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan)
   _substore-order-exclude-filter: 游戏流媒体
 - name: 新加坡
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(新加坡|狮|獅|SG|Singapore)
   _substore-order-exclude-filter: 游戏流媒体
 - name: 台湾
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(台|新北|彰化|TW|Taiwan|Tai wan)
 - name: GW
   type: url-test
-  url: http://cp.cloudflare.com/generate_204 
+  url: https://www.gstatic.com/generate_204 
   interval: 300
   tolerance: 50
   _substore-order-filter: (?i)(bw|1663|wb|bz|cz|nr|bread)
