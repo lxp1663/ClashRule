@@ -296,7 +296,7 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
-    _substore-order-filter: (?i)(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)
+    _substore-order-filter: (?i)(美|洛杉矶|圣何塞|USA|United States)
     _substore-order-exclude-filter: 游戏
 
   - name: ♻️ 自动选择
@@ -314,7 +314,7 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
-    _substore-order-filter: (?i)(港|HK|Hong|日本|JP|Japan|新加坡|SG|Singapore|台|TW|Taiwan|Tai wan)
+    _substore-order-filter: (?i)(港|HK|Hong|日本|JP|Japan|新加坡|SG|Singapore|台|TW|Taiwan|Tai wan|美国|USA)
     _substore-order-exclude-filter: (?i)(游戏流媒体|cz|bz|ch|cc|cr|ws|ts|hy|ms|gcp|aws|ka|kb|kc|by|cw|bw|wb)
 
   - name: 日本
